@@ -1,0 +1,386 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  .pg{font-family:'Barlow Condensed',sans-serif;color:var(--color-text-primary);max-width:860px;margin:0 auto;padding:2rem 1.25rem 4rem;position:relative;}
+
+  .glitch-title{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(4rem,12vw,7.5rem);
+    line-height:0.92;
+    letter-spacing:0.02em;
+    font-weight:400;
+    position:relative;
+    display:inline-block;
+    margin-bottom:1rem;
+  }
+  .glitch-title::before,.glitch-title::after{
+    content:attr(data-text);
+    position:absolute;
+    top:0;left:0;
+    width:100%;
+    overflow:hidden;
+    font-family:'Bebas Neue',sans-serif;
+    font-size:inherit;
+    line-height:inherit;
+    letter-spacing:inherit;
+  }
+  .glitch-title::before{
+    color:#1D9E75;
+    animation:glitch1 4s infinite steps(1);
+    clip-path:polygon(0 0,100% 0,100% 35%,0 35%);
+  }
+  .glitch-title::after{
+    color:#D85A30;
+    animation:glitch2 4s infinite steps(1);
+    clip-path:polygon(0 60%,100% 60%,100% 100%,0 100%);
+  }
+
+  @keyframes glitch1{
+    0%,89%{transform:translate(0);opacity:0;}
+    90%{transform:translate(-3px,1px);opacity:1;}
+    91%{transform:translate(3px,-1px);opacity:1;}
+    92%{transform:translate(0);opacity:0;}
+    94%{transform:translate(-2px,2px);opacity:1;}
+    95%{transform:translate(0);opacity:0;}
+    100%{transform:translate(0);opacity:0;}
+  }
+  @keyframes glitch2{
+    0%,91%{transform:translate(0);opacity:0;}
+    92%{transform:translate(3px,2px);opacity:1;}
+    93%{transform:translate(-3px,-1px);opacity:1;}
+    94%{transform:translate(0);opacity:0;}
+    96%{transform:translate(2px,-2px);opacity:1;}
+    97%{transform:translate(0);opacity:0;}
+    100%{transform:translate(0);opacity:0;}
+  }
+
+  .outline{-webkit-text-stroke:1.5px var(--color-text-primary);color:transparent;}
+
+  .scan-wrap{position:relative;width:100%;height:2px;background:var(--color-border-tertiary);margin-bottom:2.5rem;overflow:hidden;}
+  .scan-wrap::after{content:'';position:absolute;top:0;left:0;width:80px;height:2px;background:#1D9E75;animation:scanline 2.5s linear infinite;}
+  @keyframes scanline{from{left:-80px}to{left:110%}}
+
+  .mono{font-family:'Share Tech Mono',monospace;}
+
+  .top-bar{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem;}
+  .top-tags{display:flex;flex-direction:column;gap:6px;}
+  .tag{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:0.12em;padding:3px 8px;border:1px solid var(--color-border-secondary);color:var(--color-text-secondary);display:inline-block;width:fit-content;}
+  .tag.accent{border-color:#1D9E75;color:#0F6E56;}
+  .tag.amber{border-color:#BA7517;color:#854F0B;}
+
+  .status-block{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--color-text-tertiary);text-align:right;line-height:2;}
+
+  .corrupt{position:relative;display:inline-block;}
+  .corrupt::after{
+    content:attr(data-c);
+    position:absolute;
+    left:0;top:0;
+    color:#1D9E75;
+    font-family:'Share Tech Mono',monospace;
+    font-size:inherit;
+    animation:corrupt 6s infinite steps(1);
+    opacity:0;
+    pointer-events:none;
+  }
+  @keyframes corrupt{
+    0%,85%{opacity:0;transform:translate(0);}
+    86%{opacity:1;transform:translate(2px,0);clip-path:polygon(0 20%,100% 20%,100% 55%,0 55%);}
+    87%{opacity:0;}
+    90%{opacity:1;transform:translate(-1px,0);clip-path:polygon(0 60%,100% 60%,100% 80%,0 80%);}
+    91%{opacity:0;}
+    100%{opacity:0;}
+  }
+
+  .hero-eyebrow{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:0.2em;color:#1D9E75;margin-bottom:0.5rem;}
+  .hero-tagline{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--color-text-secondary);line-height:1.9;max-width:540px;border-left:2px solid #1D9E75;padding-left:1rem;margin-bottom:2rem;}
+
+  .divider-rule{display:flex;align-items:center;gap:12px;margin:1.5rem 0;}
+  .divider-rule .line{flex:1;height:1px;background:var(--color-border-tertiary);}
+  .divider-rule .lozenge{width:8px;height:8px;transform:rotate(45deg);background:#1D9E75;flex-shrink:0;}
+
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--color-border-tertiary);margin-bottom:2rem;}
+  .stat-cell{background:var(--color-background-primary);padding:1rem;position:relative;overflow:hidden;}
+  .stat-cell::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:rgba(29,158,117,0.06);animation:cellscan 5s linear infinite;}
+  .stat-cell:nth-child(2)::after{animation-delay:1.5s;}
+  .stat-cell:nth-child(3)::after{animation-delay:3s;}
+  @keyframes cellscan{0%{left:-100%}100%{left:200%}}
+
+  .stat-val{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;line-height:1;letter-spacing:0.04em;color:#1D9E75;margin-bottom:4px;position:relative;}
+  .stat-val.glitch-num{animation:numglitch 5s infinite steps(1);}
+  @keyframes numglitch{
+    0%,88%{transform:translate(0);color:#1D9E75;}
+    89%{transform:translate(2px,0);color:#D85A30;}
+    90%{transform:translate(-1px,0);color:#1D9E75;}
+    91%{transform:translate(0);}
+    100%{transform:translate(0);}
+  }
+  .stat-key{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.15em;color:var(--color-text-tertiary);text-transform:uppercase;}
+
+  .section-head{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:0.2em;color:var(--color-text-tertiary);margin-bottom:1.25rem;display:flex;align-items:center;gap:8px;}
+  .section-head::before{content:'//';color:#1D9E75;}
+  .section-head::after{content:'';flex:1;height:1px;background:var(--color-border-tertiary);}
+
+  .proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1px;background:var(--color-border-tertiary);margin-bottom:2rem;}
+  .proj{background:var(--color-background-primary);padding:1.25rem;cursor:pointer;transition:background 0.15s;position:relative;overflow:hidden;}
+  .proj::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:transparent;transition:background 0.15s;}
+  .proj:hover{background:var(--color-background-secondary);}
+  .proj.active{background:var(--color-background-secondary);}
+  .proj.active::before{background:#1D9E75;}
+
+  .proj-glitch-bar{
+    position:absolute;
+    left:0;top:0;width:100%;height:100%;
+    pointer-events:none;
+    overflow:hidden;
+    opacity:0;
+    animation:projbar 8s infinite steps(1);
+  }
+  .proj:nth-child(2) .proj-glitch-bar{animation-delay:1.3s;}
+  .proj:nth-child(3) .proj-glitch-bar{animation-delay:2.7s;}
+  .proj:nth-child(4) .proj-glitch-bar{animation-delay:4.1s;}
+  .proj:nth-child(5) .proj-glitch-bar{animation-delay:5.5s;}
+  .proj:nth-child(6) .proj-glitch-bar{animation-delay:6.9s;}
+  @keyframes projbar{
+    0%,90%{opacity:0;}
+    91%{opacity:1;}
+    92%{opacity:0;}
+    93%{opacity:1;}
+    94%{opacity:0;}
+    100%{opacity:0;}
+  }
+  .proj-glitch-bar::before{content:'';position:absolute;left:0;width:100%;height:2px;background:rgba(29,158,117,0.3);top:30%;}
+  .proj-glitch-bar::after{content:'';position:absolute;left:0;width:100%;height:1px;background:rgba(216,90,48,0.25);top:65%;}
+
+  .proj-num{font-family:'Bebas Neue',sans-serif;font-size:2rem;line-height:1;color:var(--color-border-secondary);margin-bottom:0.5rem;}
+  .proj.active .proj-num{color:#1D9E75;}
+  .proj-name{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;letter-spacing:0.03em;margin-bottom:6px;line-height:1.2;color:var(--color-text-primary);}
+  .proj-blurb{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--color-text-tertiary);line-height:1.7;}
+  .proj-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px;}
+  .chip{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.08em;padding:2px 6px;border:1px solid var(--color-border-tertiary);color:var(--color-text-secondary);}
+
+  .detail-box{border:1px solid var(--color-border-secondary);border-left:3px solid #1D9E75;padding:1.25rem 1.5rem;margin-bottom:2rem;display:none;position:relative;overflow:hidden;}
+  .detail-box::before{
+    content:'';position:absolute;top:0;left:0;width:100%;height:100%;
+    background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(29,158,117,0.015) 3px,rgba(29,158,117,0.015) 4px);
+    pointer-events:none;
+  }
+  .detail-box.open{display:block;animation:fadeIn 0.2s ease both;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+  .dtitle{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;letter-spacing:0.04em;margin-bottom:8px;color:var(--color-text-primary);}
+  .dbody{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--color-text-secondary);line-height:1.85;}
+
+  .skills-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:2.5rem;}
+  .sk{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:0.08em;padding:5px 10px;border:1px solid var(--color-border-tertiary);color:var(--color-text-secondary);transition:border-color 0.15s,color 0.15s;cursor:default;}
+  .sk:hover{border-color:#1D9E75;color:#0F6E56;}
+
+  .ticker-wrap{overflow:hidden;border-top:1px solid var(--color-border-tertiary);border-bottom:1px solid var(--color-border-tertiary);padding:6px 0;margin-bottom:2rem;}
+  .ticker-inner{display:flex;gap:0;animation:ticker 18s linear infinite;white-space:nowrap;}
+  .ticker-inner span{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--color-text-tertiary);letter-spacing:0.12em;padding:0 2rem;}
+  .ticker-inner span.hi{color:#1D9E75;}
+  @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  .bottom-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:1.5rem;border-top:1px solid var(--color-border-tertiary);}
+  .btxt{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--color-text-tertiary);letter-spacing:0.1em;}
+  .oci-badge{font-family:'Share Tech Mono',monospace;font-size:10px;padding:4px 10px;border:1px solid #BA7517;color:#854F0B;letter-spacing:0.08em;}
+
+  .noise-overlay{
+    position:absolute;top:0;left:0;width:100%;height:100%;
+    pointer-events:none;
+    z-index:999;
+    opacity:0;
+    animation:noise 0.1s steps(1) infinite;
+  }
+  @keyframes noise{
+    0%{opacity:0;}
+    2%{opacity:0.018;}
+    4%{opacity:0;}
+    100%{opacity:0;}
+  }
+
+  canvas#noiseCanvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.025;}
+</style>
+
+<div class="pg" id="mainpg" style="position:relative;">
+
+  <div class="scan-wrap"></div>
+
+  <div class="top-bar">
+    <div class="top-tags">
+      <span class="tag accent">ORACLE CORP // AUTONOMOUS DB</span>
+      <span class="tag">PRODUCT MANAGER // AI DATABASE</span>
+      <span class="tag">UNIVERSITY OF MIAMI // MS CANDIDATE</span>
+    </div>
+    <div class="status-block">
+      <div><span class="corrupt" data-c="SYS_ERR">SYSTEM</span>: ONLINE</div>
+      <div>LOC: BOCA RATON, FL</div>
+      <div>BUILD: <span style="color:#1D9E75;">26AI.PROD</span></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="hero-eyebrow">RUNNER DESIGNATION // PM-CLASS</div>
+    <div class="glitch-title" data-text="BLAKE">BLAKE</div><br>
+    <div class="glitch-title" data-text="HENDRICKS" style="margin-top:-0.3em;"><span class="outline">HENDRICKS</span></div>
+  </div>
+
+  <p class="hero-tagline" style="margin-top:1rem;">
+    Building the intersection of AI and enterprise database at Oracle.<br>
+    Shipping vector search, autonomous agents, and RAG pipelines<br>
+    inside Oracle Autonomous AI Database 26ai.
+  </p>
+
+  <div class="ticker-wrap">
+    <div class="ticker-inner" id="ticker"></div>
+  </div>
+
+  <div class="divider-rule"><div class="line"></div><div class="lozenge"></div><div class="line"></div></div>
+
+  <div class="stat-row">
+    <div class="stat-cell">
+      <div class="stat-val glitch-num">26AI</div>
+      <div class="stat-key">platform version</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-val glitch-num" style="animation-delay:1.8s;">6+</div>
+      <div class="stat-key">AI systems deployed</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-val glitch-num" style="animation-delay:3.5s;">RAG</div>
+      <div class="stat-key">core specialization</div>
+    </div>
+  </div>
+
+  <div class="section-head">AI PROJECTS BUILT</div>
+
+  <div class="proj-grid">
+    <div class="proj" onclick="pick(this,'h')">
+      <div class="proj-glitch-bar"></div>
+      <div class="proj-num">01</div>
+      <div class="proj-name">IT Helpdesk Ticket Agent</div>
+      <div class="proj-blurb">Autonomous resolution agent on Select AI framework</div>
+      <div class="proj-chips"><span class="chip">SELECT AI</span><span class="chip">ADB 26AI</span><span class="chip">RAG</span></div>
+    </div>
+    <div class="proj" onclick="pick(this,'s')">
+      <div class="proj-glitch-bar"></div>
+      <div class="proj-num">02</div>
+      <div class="proj-name">Sales Intelligence Agent</div>
+      <div class="proj-blurb">Multi-tool research agent inside Oracle Database</div>
+      <div class="proj-chips"><span class="chip">DBMS_CLOUD_AI</span><span class="chip">WEB SEARCH</span><span class="chip">SQL TOOL</span></div>
+    </div>
+    <div class="proj" onclick="pick(this,'k')">
+      <div class="proj-glitch-bar"></div>
+      <div class="proj-num">03</div>
+      <div class="proj-name">ADB Knowledge Agent</div>
+      <div class="proj-blurb">Internal AI product knowledge base for Oracle ADB team</div>
+      <div class="proj-chips"><span class="chip">VECTOR SEARCH</span><span class="chip">ONNX</span><span class="chip">OBJ STORAGE</span></div>
+    </div>
+    <div class="proj" onclick="pick(this,'u')">
+      <div class="proj-glitch-bar"></div>
+      <div class="proj-num">04</div>
+      <div class="proj-name">Academic Advisory Chatbot</div>
+      <div class="proj-blurb">RAG chatbot for Univ. of Miami academic planning</div>
+      <div class="proj-chips"><span class="chip">GPT-4</span><span class="chip">PINECONE</span><span class="chip">LANGCHAIN</span></div>
+    </div>
+    <div class="proj" onclick="pick(this,'m')">
+      <div class="proj-glitch-bar"></div>
+      <div class="proj-num">05</div>
+      <div class="proj-name">ADB Migration Demo</div>
+      <div class="proj-blurb">AI-assisted cross-region database migration workflow</div>
+      <div class="proj-chips"><span class="chip">SQLCL MCP</span><span class="chip">VS CODE</span><span class="chip">CLINE AI</span></div>
+    </div>
+    <div class="proj" onclick="pick(this,'l')">
+      <div class="proj-glitch-bar"></div>
+      <div class="proj-num">06</div>
+      <div class="proj-name">Oracle LiveLabs Workshops</div>
+      <div class="proj-blurb">Developer RAG workshops on Oracle ADB 26ai</div>
+      <div class="proj-chips"><span class="chip">APEX</span><span class="chip">LANGCHAIN</span><span class="chip">PL/SQL RAG</span></div>
+    </div>
+  </div>
+
+  <div class="detail-box" id="detail">
+    <div class="dtitle" id="dtitle"></div>
+    <div class="dbody" id="dbody"></div>
+  </div>
+
+  <div class="divider-rule"><div class="line"></div><div class="lozenge"></div><div class="line"></div></div>
+
+  <div class="section-head">TECHNICAL LOADOUT</div>
+
+  <div class="skills-wrap">
+    <span class="sk">AI VECTOR SEARCH</span>
+    <span class="sk">SELECT AI AGENTS</span>
+    <span class="sk">ORACLE ADB 26AI</span>
+    <span class="sk">ONNX EMBEDDINGS</span>
+    <span class="sk">RAG ARCHITECTURE</span>
+    <span class="sk">LANGCHAIN</span>
+    <span class="sk">OCI OBJECT STORAGE</span>
+    <span class="sk">PL/SQL</span>
+    <span class="sk">DBMS_VECTOR_CHAIN</span>
+    <span class="sk">GIS / ARCGIS</span>
+    <span class="sk">MACHINE LEARNING</span>
+    <span class="sk">ISV PARTNERSHIPS</span>
+  </div>
+
+  <div class="bottom-bar">
+    <span class="btxt">SOUTH FLORIDA // BOCA RATON, FL</span>
+    <span class="oci-badge">OCI AMBASSADOR</span>
+    <span class="btxt">ORACLE CLOUD INFRASTRUCTURE</span>
+  </div>
+
+</div>
+
+<script>
+const data={
+  h:{t:'IT Helpdesk Ticket Resolution Agent',b:'A fully autonomous IT support agent running inside Oracle Autonomous AI Database 26ai. Powered by the Select AI Agent framework with four tools: asset lookup SQL, RAG knowledge base, live web search, and a ticketing system. Resolves complex multi-step helpdesk scenarios end-to-end without human intervention.'},
+  s:{t:'Sales Intelligence Agent',b:'Built with DBMS_CLOUD_AI_AGENT — a three-tool agent giving sales teams AI-powered research capabilities natively inside Oracle Database. Combines SQL data access, web search, and natural language summarization to surface competitive intelligence on demand.'},
+  k:{t:'ADB Internal Knowledge Agent',b:'An internal AI assistant for the Oracle Autonomous Database product team. Ingests technical docs, runbooks, and product specs into Oracle AI Vector Search using an ONNX embedder. Team members query it in natural language for instant answers without digging through wikis.'},
+  u:{t:'University of Miami Academic Advisory Chatbot',b:'A RAG-based chatbot built to help students navigate academic advising at UM. Uses GPT-4 with Pinecone and FAISS as vector stores, powered by a LangChain retrieval pipeline — a foundational project that sparked the deep dive into AI-powered database architectures.'},
+  m:{t:'ADB Cross-Region Migration Demo',b:'Automated live demo showcasing Oracle ADB migration from Phoenix to San Jose regions. Uses VS Code with the Cline AI coding assistant and the SQLcl MCP Server, bringing AI-assisted database migration into a developer-friendly workflow for enterprise audiences.'},
+  l:{t:'Oracle LiveLabs RAG Workshops',b:'Hands-on developer workshops on Oracle LiveLabs covering how to build RAG chatbots from scratch inside Autonomous Database — using LangChain integration, PL/SQL-based vector pipelines, and APEX front-ends. Updated to Oracle AI Database 26ai nomenclature.'}
+};
+
+let cur=null;
+function pick(el,k){
+  document.querySelectorAll('.proj').forEach(p=>p.classList.remove('active'));
+  const box=document.getElementById('detail');
+  if(cur===k){box.classList.remove('open');cur=null;return;}
+  el.classList.add('active');cur=k;
+  document.getElementById('dtitle').textContent=data[k].t;
+  document.getElementById('dbody').textContent=data[k].b;
+  box.classList.remove('open');void box.offsetWidth;box.classList.add('open');
+}
+
+const tickItems=['AI VECTOR SEARCH','SELECT AI AGENTS','RAG ARCHITECTURE','ORACLE ADB 26AI','OCI AMBASSADOR','ONNX EMBEDDINGS','AUTONOMOUS DATABASE','LANGCHAIN','BOCA RATON FL','PL/SQL','ISV PARTNERSHIPS','DBMS_VECTOR_CHAIN','BUILD: 26AI.PROD','STATUS: ONLINE'];
+const t=document.getElementById('ticker');
+const seg=tickItems.map((s,i)=>`<span${i%4===0?' class="hi"':''}>${s}</span><span> // </span>`).join('');
+t.innerHTML=seg+seg;
+
+function scheduleGlitch(){
+  const delay=Math.random()*4000+2000;
+  setTimeout(()=>{
+    const pg=document.getElementById('mainpg');
+    pg.style.transform=`translate(${(Math.random()-0.5)*4}px,${(Math.random()-0.5)*2}px)`;
+    setTimeout(()=>{
+      pg.style.transform=`translate(${(Math.random()-0.5)*3}px,0)`;
+      setTimeout(()=>{pg.style.transform='';scheduleGlitch();},60);
+    },40);
+  },delay);
+}
+scheduleGlitch();
+
+function scrambleTick(){
+  const chars='01_/\\|><!?#%&XZ';
+  const spans=t.querySelectorAll('span');
+  const idx=Math.floor(Math.random()*spans.length);
+  const orig=spans[idx].textContent;
+  let count=0;
+  const iv=setInterval(()=>{
+    spans[idx].textContent=Array.from(orig).map(c=>c===' '?' ':chars[Math.floor(Math.random()*chars.length)]).join('');
+    if(++count>5){spans[idx].textContent=orig;clearInterval(iv);}
+  },60);
+  setTimeout(scrambleTick,Math.random()*2500+1000);
+}
+scrambleTick();
+</script>
